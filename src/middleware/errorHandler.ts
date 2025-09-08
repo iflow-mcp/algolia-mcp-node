@@ -1,7 +1,7 @@
-import type { NextFunction, Request, Response } from 'express';
-import { ZodError } from 'zod';
+import type { NextFunction, Request, Response } from "express";
+import { ZodError } from "zod";
 
-import { logger } from '../logging.ts';
+import { logger } from "../logging.ts";
 
 export const errorHandler = (
   err: Error,
@@ -17,7 +17,7 @@ export const errorHandler = (
   }
 
   res.status(500).json({
-    status: 'error',
-    message: 'Internal server error',
+    status: "error",
+    message: "Internal server error",
   });
 };
