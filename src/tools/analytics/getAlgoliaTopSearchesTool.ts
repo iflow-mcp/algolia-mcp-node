@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { runTextToolCall } from "../runToolCall.ts";
+import { runTextToolCall } from "../runToolCall";
 
-import type { ToolRegisterConfig } from "../toolConfig.ts";
+import type { ToolRegisterConfig } from "../toolConfig";
 
 /**
  * Registers a tool to execute a search on a single Algolia index.

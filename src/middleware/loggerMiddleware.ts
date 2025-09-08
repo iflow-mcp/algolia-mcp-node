@@ -1,6 +1,6 @@
 import morgan from "morgan";
 
-import { logger } from "../logging.ts";
+import { logger } from "../logging";
 
 export const loggerMiddleware = morgan(
   function (tokens, req, res) {

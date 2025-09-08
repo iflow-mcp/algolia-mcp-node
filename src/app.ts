@@ -1,10 +1,10 @@
-import "./telemetry.ts";
+import "./telemetry";
 import express from "express";
-import { config } from "./config.ts";
-import { logger } from "./logging.ts";
-import { errorHandler } from "./middleware/errorHandler.ts";
-import { loggerMiddleware } from "./middleware/loggerMiddleware.ts";
-import { mcpServerRouter } from "./routes/mcpServerRouter.ts";
+import { config } from "./config";
+import { logger } from "./logging";
+import { errorHandler } from "./middleware/errorHandler";
+import { loggerMiddleware } from "./middleware/loggerMiddleware";
+import { mcpServerRouter } from "./routes/mcpServerRouter";
 
 const app = express();
 app.use(express.json());
@@ -17,8 +17,8 @@ app.use((_, res) => {
   res.status(404).json({ error: "Not Found" });
 });
 
-const server = app.listen(config.port, () => {
-  logger.info(`Server is running on port ${config.port}`);
+const server = app.listen(config.PORT, () => {
+  logger.info(`Server is running on port ${config.PORT}`);
 });
 
 server.on("error", (err) => {

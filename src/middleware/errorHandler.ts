@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 
-import { logger } from "../logging.ts";
+import { logger } from "../logging";
 
 export const errorHandler = (
   err: Error,

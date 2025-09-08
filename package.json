@@ -1,16 +1,16 @@
 {
   "name": "algolia-mcp",
   "version": "0.0.8",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "start": "NODE_ENV=development OTEL_SDK_DISABLED=true node --experimental-strip-types --no-warnings=ExperimentalWarnings src/app.ts",
+    "dev": "NODE_ENV=development OTEL_SDK_DISABLED=true ts-node -T src/app.ts",
+    "start": "NODE_ENV=production node --enable-source-maps dist/app.js",
     "type-check": "tsc --noEmit",
     "lint": "eslint --ext .ts src",
     "test": "vitest",
-    "build": "??",
+    "build": "rm -rf dist && tsc",
     "debug": "mcp-inspector npm start"
   },
-  "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",

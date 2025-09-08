@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { createAlgoliaMcpServer } from "../mcpServer.ts";
-import type { Region } from "../tools/toolConfig.ts";
+import { createAlgoliaMcpServer } from "../mcpServer";
+import type { Region } from "../tools/toolConfig";
 
 /**
  * Extracts appId and apiKey from the Authorization header.
