@@ -1,131 +1,33 @@
-import { Command } from "commander";
-import { type ListToolsOptions } from "./commands/list-tools.ts";
-import { ZodError } from "zod";
+import './telemetry.ts';
+import express from 'express';
+import { config } from './config.ts';
+import { logger } from "./logging.ts";
+import { errorHandler } from "./middleware/errorHandler.ts";
+import { loggerMiddleware } from "./middleware/loggerMiddleware.ts";
 
-const program = new Command("algolia-mcp");
+const app = express();
+app.use(express.json());
 
-const DEFAULT_ALLOW_TOOLS = [
-  // Dashboard API Tools
-  "getUserInfo",
-  "getApplications",
-  // Search
-  "listIndices",
-  "getSettings",
-  "searchSingleIndex",
-  "searchRules",
-  "searchSynonyms",
-  "saveObject",
-  "batch",
-  "multipleBatch",
-  "partialUpdateObject",
-  "deleteByQuery",
-  // Analytics
-  "getTopSearches",
-  "getTopHits",
-  "getNoResultsRate",
-  // AB Testing
-  "listABTests",
-  // Monitoring
-  "getClustersStatus",
-  "getIncidents",
-  // Ingestion
-  "listTransformations",
-  "listTasks",
-  "listDestinations",
-  "listSources",
-  // Usage
-  "retrieveMetricsRegistry",
-  "retrieveMetricsDaily",
-  "retrieveApplicationMetricsHourly",
-  // Collections
-  "listCollections",
-  "getCollection",
-  // Query Suggestions
-  "listQuerySuggestionsConfigs",
-  "getQuerySuggestionsConfig",
-  "createQuerySuggestionsConfig",
-  "updateQuerySuggestionsConfig",
-  "getQuerySuggestionConfigStatus",
-  "getQuerySuggestionLogFile",
-  // Custom settings
-  "setAttributesForFaceting",
-  "setCustomRanking",
-];
-const ALLOW_TOOLS_OPTIONS_TUPLE = [
-  "-t, --allow-tools <tools>",
-  "Comma separated list of tool ids (or all)",
-  (val: string) => {
-    if (val.trim().toLowerCase() === "all") {
-      return [];
-    }
-    return val.split(",").map((tool) => tool.trim());
-  },
-  DEFAULT_ALLOW_TOOLS,
-] as const;
+app.use(loggerMiddleware);
+app.use(errorHandler)
 
-function formatErrorForCli(error: unknown): string {
-  if (error instanceof ZodError) {
-    return [...error.errors.map((e) => `- ${e.path.join(".") || "<root>"}: ${e.message}`)].join(
-      "\n",
-    );
-  }
+const server = app.listen(config.port, () => {
+  logger.info(`Server is running on port ${config.port}`);
+});
 
-  if (error instanceof Error) {
-    return error.message;
-  }
+server.on('error', (err) => {
+  logger.error(`Server encountered an error: ${err.message}`, { error: err });
+});
 
-  return "Unknown error";
-}
-
-program
-  .command("start-server", { isDefault: true })
-  .description("Starts the Algolia MCP server")
-  .option<string[] | undefined>(...ALLOW_TOOLS_OPTIONS_TUPLE)
-  .option(
-    "--credentials <applicationId:apiKey>",
-    "Application ID and associated API key to use. Optional: the MCP will authenticate you if unspecified, giving you access to all your applications.",
-    (val) => {
-      const [applicationId, apiKey] = val.split(":");
-      if (!applicationId || !apiKey) {
-        throw new Error("Invalid credentials format. Use applicationId:apiKey");
-      }
-      return { applicationId, apiKey };
-    },
-  )
-  .action(async (opts) => {
+['SIGTERM', 'SIGINT'].forEach((signal) => {
+  process.on(signal, () => {
     try {
-      const { startServer } = await import("./commands/start-server.ts");
-      await startServer(opts);
-    } catch (error) {
-      console.error(formatErrorForCli(error));
-      process.exit(1);
+      server.close();
+      server.closeAllConnections();
+    } catch (err) {
+      logger.error('Error closing server connections:', err);
     }
   });
+});
 
-program
-  .command("authenticate")
-  .description("Authenticate with Algolia")
-  .action(async () => {
-    const { authenticate } = await import("./commands/authenticate.ts");
-    await authenticate();
-  });
-
-program
-  .command("logout")
-  .description("Remove all stored credentials")
-  .action(async () => {
-    const { logout } = await import("./commands/logout.ts");
-    await logout();
-  });
-
-program
-  .command("list-tools")
-  .description("List available tools")
-  .option<string[] | undefined>(...ALLOW_TOOLS_OPTIONS_TUPLE)
-  .option("--all", "List all tools")
-  .action(async (opts: ListToolsOptions) => {
-    const { listTools } = await import("./commands/list-tools.ts");
-    await listTools(opts);
-  });
-
-program.parse();
+export default app;
