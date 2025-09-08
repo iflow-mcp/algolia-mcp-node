@@ -52,7 +52,6 @@ __tests__/
 .eslintrc*
 .prettierrc*
 vitest.config.*
-tsconfig.json
 
 # CI/CD
 .github/
