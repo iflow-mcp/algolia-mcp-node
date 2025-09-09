@@ -43,11 +43,14 @@ WORKDIR /app
 
 # Copy only the production dependencies
 COPY --from=build /app/dist /app/dist
-COPY --from=build /app/package.json /app/package.json
-COPY --from=build /app/package-lock.json /app/package-lock.json
+COPY --from=build /app/node_modules /app/node_modules
 
 # Set environment variables
 ENV NODE_ENV=production
 
+# Set port
+ARG PORT=4242
+ENV PORT=${PORT}
+
 # Default command for production
-CMD ["/nodejs/bin/node", "/app/dist/app.js"]
+CMD ["dist/app.js"]

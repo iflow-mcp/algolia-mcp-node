@@ -23,11 +23,6 @@ on:
         default: dev
         type: string
 
-    secrets:
-      npm_token:
-        description: NPM token
-        required: true
-
 jobs:
   build-image:
     name: Build Image
@@ -70,8 +65,3 @@ jobs:
         tags: ${{ steps.meta.outputs.tags }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
-        build-args: |
-          VERSION=${{ inputs.release_version }}
-          COMMIT_ID=${{ github.sha }}
-        secrets: |
-          NPM_TOKEN=${{ secrets.npm_token }}
