@@ -1,17 +1,16 @@
 {
   "compilerOptions": {
-    "lib": ["es2023", "ES2024.Promise"],
-    "module": "nodenext",
+    "module": "NodeNext",
     "target": "es2022",
-
+    "outDir": "./dist",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "moduleResolution": "node16",
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
+    "moduleResolution": "NodeNext",
     "verbatimModuleSyntax": false,
     "noUnusedLocals": true,
     "resolveJsonModule": true
-  }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test.ts", "node_modules"]
 }
