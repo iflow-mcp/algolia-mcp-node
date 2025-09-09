@@ -5,12 +5,14 @@ import { logger } from "./logging";
 import { errorHandler } from "./middleware/errorHandler";
 import { loggerMiddleware } from "./middleware/loggerMiddleware";
 import { mcpServerRouter } from "./routes/mcpServerRouter";
+import { healthRouter } from "./routes/healthRouter";
 
 const app = express();
 app.use(express.json());
 app.use(loggerMiddleware);
 app.use(errorHandler);
 
+app.use(healthRouter());
 app.use("/mcp", mcpServerRouter());
 
 app.use((_, res) => {
