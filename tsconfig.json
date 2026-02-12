@@ -1,17 +1,1 @@
-{
-  "compilerOptions": {
-    "lib": ["es2023", "ES2024.Promise"],
-    "module": "nodenext",
-    "target": "es2022",
-
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "moduleResolution": "node16",
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "verbatimModuleSyntax": false,
-    "noUnusedLocals": true,
-    "resolveJsonModule": true
-  }
-}
+{"compilerOptions": {"lib": ["es2023", "ES2024.Promise"], "module": "nodenext", "target": "es2022", "outDir": "./dist", "strict": true, "esModuleInterop": true, "skipLibCheck": true, "moduleResolution": "node16", "noEmit": false, "verbatimModuleSyntax": false, "noUnusedLocals": true, "resolveJsonModule": true}, "include": ["src/**/*"], "exclude": ["node_modules", "dist"]}
